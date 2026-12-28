@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мастер-классы по хореографии | 5–9 января — ТАНЦЫ УЛИЦ</title>
+  <meta name="description" content="Бронирование мастер-классов по хореографии в школе «ТАНЦЫ УЛИЦ» (Уфа, Проспект Октября, 28/2, вход с торца): 5, 6, 8 и 9 января 2027. 1 300 ₽ / 1 класс, 6 000 ₽ / FULL PASS.">
+  <meta name="theme-color" content="#f6f6f5">
+  <link rel="canonical" href="https://tanculic.github.io/masterclass5-9/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ТАНЦЫ УЛИЦ">
+  <meta property="og:url" content="https://tanculic.github.io/masterclass5-9/">
+  <meta property="og:title" content="Мастер-классы по хореографии | 5–9 января — ТАНЦЫ УЛИЦ">
+  <meta property="og:description" content="6 классов · 1 300 ₽ / 1 класс · 6 000 ₽ / FULL PASS · Проспект Октября, 28/2 (вход с торца)">
+  <meta property="og:image" content="https://tanculic.github.io/masterclass5-9/assets/logo.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Школа танцев ТАНЦЫ УЛИЦ — Мастер-классы 5–9 января">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/golos-text-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unbounded-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./styles.css?v=27">
+</head>
+<body>
+  <main class="col">
+    <!-- 1. COMPACT BOOKING STACK: Masthead + Perforated FULL PASS Ticket + Individual Classes -->
+    <div class="booking-stack">
+      <section class="sheet" aria-label="Новогодний интенсив — ТАНЦЫ УЛИЦ">
+        <header class="sheet__top">
+          <div class="brand">
+            <picture>
+              <source type="image/webp" srcset="./assets/logo.webp">
+              <img src="./assets/logo.png" alt="Логотип ТАНЦЫ УЛИЦ" class="brand__logo" width="44" height="44">
+            </picture>
+            <div class="brand__text">
+              <div class="brand__name">ТАНЦЫ УЛИЦ</div>
+              <div class="brand__sub">Школа танцев и&nbsp;фитнеса · Уфа</div>
+            </div>
+          </div>
+          <button class="my-booking-btn" id="openMyBooking" type="button">
+            <span class="my-booking-btn__dot" aria-hidden="true"></span>
+            <span>Моя бронь</span>
+          </button>
+        </header>
+
+        <div class="event-head">
+          <div class="kicker">Новогодний интенсив</div>
+          <h1 class="event-head__title">МАСТЕР-КЛАССЫ ПО&nbsp;ХОРЕОГРАФИИ <span class="event-head__sep">|</span> <span class="red">5–9&nbsp;ЯНВАРЯ</span></h1>
+        </div>
+      </section>
+
+      <!-- Standalone Physical Ticket Pass: FULL PASS -->
+      <button class="pass-ticket" id="fullPassBtn" type="button" data-pick="fullpass" aria-pressed="false">
+        <span class="pass-ticket__notch pass-ticket__notch--top" aria-hidden="true"></span>
+        <span class="pass-ticket__notch pass-ticket__notch--bottom" aria-hidden="true"></span>
+
+        <span class="pass-ticket__body">
+          <span class="pass-ticket__title">FULL PASS</span>
+          <span class="pass-ticket__sub">Все 6&nbsp;мастер-классов<span class="pass-ticket__sep"> · </span><span class="pass-ticket__dates">5, 6, 8 и&nbsp;9&nbsp;января</span></span>
+        </span>
+
+        <span class="pass-ticket__stub">
+          <span class="pass-ticket__price-wrap">
+            <span class="pass-ticket__old num">7&nbsp;800&nbsp;₽</span>
+            <span class="pass-ticket__price num" id="fullPassPrice">6&nbsp;000&nbsp;₽</span>
+            <span class="pass-ticket__save num">Выгода 1&nbsp;800&nbsp;₽</span>
+          </span>
+          <span class="check" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- Individual Masterclasses Schedule Card -->
+      <section class="classes-card" aria-label="Отдельные мастер-классы">
+        <div class="classes-card__head">
+          <span class="classes-card__label">Отдельные мастер-классы</span>
+          <span class="classes-card__status num" id="classesStatus" data-state="idle"></span>
+        </div>
+        <div class="rows" id="ticketRows"></div>
+      </section>
+    </div>
+
+    <!-- 2. COMPACT CRM «КАК НАС НАЙТИ» -->
+    <section class="loc-card" id="location" aria-label="Как нас найти">
+      <div class="loc-card__top">
+        <div class="loc-card__head">
+          <div class="kicker">Как нас найти</div>
+          <h2 class="loc-card__addr">г.&nbsp;Уфа, Проспект Октября, 28/2 (вход с&nbsp;торца)</h2>
+        </div>
+
+        <div class="map-apps-grid">
+          <a class="map-app-btn map-app-btn--2gis" data-gis-link href="https://go.2gis.com/76TKV" target="_blank" rel="noopener">
+            <span class="map-app-btn__ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#16A34A"/><path d="M12 6.8c-2.3 0-4.1 1.8-4.1 4.1 0 3.1 4.1 6.8 4.1 6.8s4.1-3.7 4.1-6.8c0-2.3-1.8-4.1-4.1-4.1zm0 5.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#fff"/></svg>
+            </span>
+            <strong class="map-app-btn__label">2ГИС</strong>
+            <span class="map-app-btn__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="map-app-btn map-app-btn--yandex" data-yandex-link href="https://yandex.ru/maps/org/tantsuli/179143636535/?ll=55.999282%2C54.7491&z=17" target="_blank" rel="noopener">
+            <span class="map-app-btn__ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DC2626"/><path d="M12 6.5c-2.4 0-4.3 1.9-4.3 4.3 0 3.2 4.3 6.9 4.3 6.9s4.3-3.7 4.3-6.9c0-2.4-1.9-4.3-4.3-4.3zm0 5.9a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z" fill="#fff"/></svg>
+            </span>
+            <strong class="map-app-btn__label">Яндекс Карты</strong>
+            <span class="map-app-btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div class="map-2gis" id="map2gis"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Оплата в&nbsp;школе наличными или&nbsp;переводом</span>
+      <a href="./privacy.html">Правовые документы</a>
+    </footer>
+  </main>
+
+  <!-- Sticky Checkout Bar -->
+  <div class="checkout-bar" id="checkoutBar" aria-live="polite">
+    <div class="checkout-bar__info">
+      <div class="checkout-bar__sum num" id="barSum">0&nbsp;₽</div>
+      <div class="checkout-bar__sub" id="barSub">Выберите классы или&nbsp;FULL PASS</div>
+    </div>
+    <div class="checkout-bar__actions">
+      <button class="btn btn--danger-outline" id="barCancelEdit" type="button" hidden>Отмена</button>
+      <button class="btn" id="barBtn" type="button" disabled>Забронировать</button>
+    </div>
+  </div>
+
+  <!-- Modal 1: 3-Field Booking Form + 4-Digit Email Verification Code -->
+  <div class="modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bmTitle">
+    <div class="modal__box">
+      <div class="modal__head">
+        <strong class="modal__title" id="bmTitle">Бронирование</strong>
+        <button class="modal__close" type="button" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="14" y2="14"/><line x1="14" y1="4" x2="4" y2="14"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="summary" id="mSummary">
+          <div class="summary__top">
+            <strong id="mTariff">Отдельные МК</strong>
+            <span class="summary__sum num" id="mTotal">1&nbsp;300&nbsp;₽</span>
+          </div>
+          <ul class="summary__list" id="mList"></ul>
+          <div class="summary__note">Оплата на&nbsp;месте</div>
+        </div>
+
+        <div class="booking-guard" id="activeBookingGuard" hidden>
+          <div class="booking-guard__top">
+            <p class="booking-guard__title" id="abgTitle">У вас уже оформлена бронь</p>
+            <p class="booking-guard__sub" id="abgSub"></p>
+          </div>
+          <p class="form-err" id="abgErr" hidden></p>
+          <div class="booking-guard__actions">
+            <button class="btn btn--block" id="abgReplaceBtn" type="button">Заменить классы в&nbsp;моей брони</button>
+            <button class="btn btn--subtle btn--sm btn--block" id="abgMergeBtn" type="button" hidden>Добавить к&nbsp;моей брони</button>
+            <button class="btn btn--subtle btn--sm btn--block" id="abgOtherPersonBtn" type="button">Оформить на&nbsp;другого человека</button>
+          </div>
+        </div>
+
+        <form class="form" id="bookingForm" novalidate>
+          <div class="other-person-bar" id="otherPersonBar" hidden>
+            <span id="otherPersonLabel">Запись другого участника</span>
+            <button class="inline-link" id="backToGuardBtn" type="button">К&nbsp;моей брони</button>
+          </div>
+          <div class="field">
+            <label for="fName">Имя и&nbsp;фамилия</label>
+            <input id="fName" type="text" autocomplete="name" maxlength="120" placeholder="Алина Иванова" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Телефон</label>
+            <input id="fPhone" type="tel" autocomplete="tel" placeholder="+7 (927) 000-00-00" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email (придёт код подтверждения и&nbsp;бронь)</label>
+            <input id="fEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+            <button class="typo-hint" id="emailTypoHint" type="button" hidden></button>
+          </div>
+          <input id="fHp" class="hp-input" type="text" name="tu_mk59_guard_field" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+          <label class="consent">
+            <input id="fConsent" type="checkbox" checked required>
+            <span>Согласен(на) с&nbsp;<a href="./privacy.html#rules" target="_blank" rel="noopener">условиями бронирования</a> и&nbsp;даю <a href="./privacy.html#consent" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a>.</span>
+          </label>
+          <p class="form-err" id="formErr" hidden></p>
+          <button class="btn btn--subtle btn--sm btn--block" id="openManageFromErr" type="button" hidden>Открыть «Моя бронь»</button>
+          <button class="btn btn--block" id="fSubmit" type="submit">Получить код на&nbsp;почту</button>
+        </form>
+
+        <form class="form otp-step" id="otpForm" novalidate hidden>
+          <div class="otp-step__head">
+            <div class="otp-step__sent">
+              Отправили 4-значный код на&nbsp;<strong id="otpEmailLabel"></strong>
+            </div>
+            <button class="inline-link" id="otpChangeEmail" type="button">Изменить почту</button>
+          </div>
+          <div class="field">
+            <label for="fOtpCode">Код из&nbsp;письма</label>
+            <input id="fOtpCode" class="otp-input num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="4" placeholder="0000" required>
+            <div class="field__hint">Если письма нет во&nbsp;«Входящих», проверьте папку «Спам».</div>
+          </div>
+          <p class="otp-dev-hint" id="otpDevHint" hidden></p>
+          <p class="form-err" id="otpErr" hidden></p>
+          <button class="btn btn--block" id="otpSubmit" type="submit">Подтвердить бронь</button>
+          <button class="otp-resend" id="otpResend" type="button" disabled>Отправить код повторно</button>
+        </form>
+
+        <div class="conflict-box" id="phoneConflictBox" hidden>
+          <p class="conflict-box__text" id="phoneConflictText"></p>
+          <p class="conflict-box__sub" id="phoneConflictSub"></p>
+          <div class="conflict-box__actions">
+            <button class="btn btn--subtle btn--sm btn--block" id="btnPhoneLoginExisting" type="button">Войти в&nbsp;существующую бронь</button>
+            <button class="btn btn--subtle btn--sm btn--block" id="btnPhoneConfirmOther" type="button">Записать другого человека</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: My Booking (Read-only View) -->
+  <div class="modal" id="manageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mmTitle">
+    <div class="modal__box">
+      <div class="modal__head">
+        <strong class="modal__title" id="mmTitle">Моя бронь</strong>
+        <button class="modal__close" type="button" data-close-modal aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="14" y2="14"/><line x1="14" y1="4" x2="4" y2="14"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="manageBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js?v=27"></script>
+</body>
+</html>
