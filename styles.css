@@ -180,6 +180,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-shrink: 0;
 }
 .red { color: var(--red); }
+.nowrap { white-space: nowrap; }
 
 /* Signature CRM Sweep CTA Button */
 .btn {
@@ -1239,10 +1240,11 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 16px;
+  gap: 6px 16px;
   flex-wrap: wrap;
   padding: 4px 6px;
   font-size: 13px;
+  line-height: 1.45;
   color: var(--muted);
 }
 .foot a {
@@ -1405,6 +1407,7 @@ button { font-family: inherit; cursor: pointer; }
   border-top: 1px solid var(--line);
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--red);
 }
 

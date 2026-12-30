@@ -549,7 +549,7 @@
           ? `Изменение ${editId} · ${s.title}`
           : `Изменение ${editId} · выберите классы`;
       } else {
-        barSub.textContent = s.count > 0 ? `${s.title} · оплата на месте` : 'Выберите классы или FULL PASS';
+        barSub.textContent = s.count > 0 ? `${s.title} · перевод на\u00A0Сбер` : 'Выберите классы или FULL PASS';
       }
       applyRuTypograf(barSub);
     }
@@ -1819,7 +1819,7 @@
             ${emailLine ? `<span>Почта: ${esc(emailLine)}</span>` : ''}
           </div>
         ` : ''}
-        <div class="summary__note">Оплата на месте</div>
+        <div class="summary__note">Оплата переводом на&nbsp;Сбер по&nbsp;номеру <span class="nowrap">+7&nbsp;(927)&nbsp;927-57-36</span> (Галина)</div>
       </div>
 
       <div class="manage-actions" id="manageActions">
